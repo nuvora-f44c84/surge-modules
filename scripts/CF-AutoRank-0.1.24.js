@@ -1507,6 +1507,7 @@ try {
   stateKey='CFEdgeRank_'+opts.host;
   if(opts.action==='status'){const s=read();done('Cloudflare 测速进度',statusText(s),false,false);return;}
   if(opts.action==='cancel'){const s=read();if(s.running){s.cancelRequested=true;s.message='已请求取消；正在保存时将先完成核对或恢复';write(s);}done('CF 取消请求',s.running?'将在当前请求结束后停止。':'当前没有进行中的测试。',false,false);return;}
+  if(opts.action==='start'&&(typeof $trigger!=='string'||$trigger!=='button')){const s=read();done('Cloudflare 一键优选',statusText(s),false,false);return;}
   if(typeof $trigger==='string'&&$trigger==='auto-interval'){const s=read();done('Cloudflare 一键优选',statusText(s),false,false);return;}
   if(!opts.password)throw new Error('请在模块参数 admin_password 填写后台登录密码；不要发送到聊天或提交到仓库');
   const previous=read();

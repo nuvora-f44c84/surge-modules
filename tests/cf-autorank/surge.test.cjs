@@ -46,7 +46,7 @@ async function run(argument,trigger='button',seedStore={},harness={}) {
  const HarnessDate=harness.clock?class extends Date{static now(){return harness.clock.now();}}:Date;
  const ctx={console:{log:s=>logs.push(String(s))},Date:HarnessDate,Math,Uint8Array,Promise,setTimeout:harness.fastTimers?(fn)=>setTimeout(fn,0):setTimeout,
   $utils:{geoip:ip=>{assert.equal(ip,'8.8.4.4');return harness.noGeoIP?null:'US';}},
-  $argument:argument,$trigger:trigger,$input:{purpose:'panel'},$network:harness.network||{v4:{primaryInterface:'pdp_ip0',primaryAddress:'192.0.2.10'}},
+  $argument:argument,$trigger:trigger===null?undefined:trigger,$input:{purpose:'panel'},$network:harness.network||{v4:{primaryInterface:'pdp_ip0',primaryAddress:'192.0.2.10'}},
   $persistentStore:{read:k=>{storageOps.reads++;if(harness.storageCost)harness.clock.advance(harness.storageCost.read);return store[k]||null;},write:(v,k)=>{storageOps.writes++;if(harness.storageCost)harness.clock.advance(harness.storageCost.write);store[k]=v;states.push({key:k,value:JSON.parse(v)});if(harness.onWrite)harness.onWrite({key:k,value:JSON.parse(v),store,states});return true;}},
   $notification:{post:(title,subtitle,body,options)=>notifications.push({title,subtitle,body,options})},$done:r=>{output=r;doneCount++;settle();},
   $httpClient:{get:(o,c)=>client('GET',o,c),post:(o,c)=>client('POST',o,c),head:(o,c)=>client('HEAD',o,c)}};
@@ -67,7 +67,12 @@ test('older ranked summaries without reserve counts do not invent whole-run cove
  assert(!r.logs.some(line=>line.includes('Premium 检测范围')||line.includes('无需检测')));
 });
 test('missing credentials cannot start measurements or publication',async()=>{const r=await run('start|example.net|lite|40|');assert.equal(r.requests.length,0);assert.match(r.output.content,/密码/);});
-test('automatic panel refresh never runs paid traffic or writes',async()=>{const r=await run('start|example.net|lite|40|local-secret','auto-interval');assert.equal(r.requests.length,0);});
+test('automatic panel refresh or non-button trigger never runs paid traffic or writes',async()=>{
+ for(const trigger of ['auto-interval',null,'','system','reload','editor','http-api']) {
+  const r=await run('start|example.net|lite|40|local-secret',trigger);
+  assert.equal(r.requests.length,0,`expected 0 requests for trigger=${trigger}`);
+ }
+});
 test('adapter full mock uses only direct backend and explicit temporary CF policies',async()=>{
  const r=await run('start|example.net|lite|40|local-secret');
  assert.equal(r.output.icon,'cloud.fill');assert.equal(r.output.style,undefined);assert.equal(r.writes.length,1);assert.equal(r.writes[0].split('\n').length,10);assert.equal(r.doneCount,1);
