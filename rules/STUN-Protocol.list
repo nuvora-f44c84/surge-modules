@@ -1,0 +1,5 @@
+# 底层 STUN 协议兜底规则集（STUN-Protocol.list）
+# 用途：兜底匹配纯 IP 发起的 RFC 5389 STUN 探测报文，防止直连暴露本地网络 IP 或落入异地兜底策略。
+# 顺序要求：须置于全部域名与 Apple 服务规则之后、IP/GeoIP 直连与 FINAL 规则之前。
+
+PROTOCOL,STUN

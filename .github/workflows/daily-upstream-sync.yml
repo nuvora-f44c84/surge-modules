@@ -33,10 +33,10 @@ jobs:
 
       - name: Commit and push if updated
         run: |
-          if [ -n "$(git status --porcelain rules/AI.list src/ai_upstream_cache.json scripts/iringo/ modules/iRingo-*.sgmodule)" ]; then
+          if [ -n "$(git status --porcelain rules/AI.list rules/AI-Domains.list src/ai_upstream_cache.json scripts/iringo/ modules/iRingo-*.sgmodule)" ]; then
             git config --local user.name 'nuvora-f44c84'
             git config --local user.email '3013056+nuvora-f44c84@users.noreply.github.com'
-            git add rules/AI.list src/ai_upstream_cache.json scripts/iringo/ modules/iRingo-*.sgmodule
+            git add rules/AI.list rules/AI-Domains.list src/ai_upstream_cache.json scripts/iringo/ modules/iRingo-*.sgmodule
             git commit -m "chore(sync): daily sync upstream AI rules and iRingo bundles"
             git push origin HEAD:main
           else

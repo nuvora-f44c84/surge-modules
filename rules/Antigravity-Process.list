@@ -1,0 +1,8 @@
+# Antigravity 桌面客户端进程兜底规则集（Antigravity-Process.list）
+# 用途：为未命中前置域名规则的客户端底层连接提供统一出口兜底，避免前置进程规则截胡第三方 AI 或国内直连域名。
+# 顺序要求：须置于全部域名规则之后、IP/GeoIP 直连与 FINAL 规则之前。
+
+PROCESS-NAME,Antigravity
+PROCESS-NAME,Antigravity Helper*
+PROCESS-NAME,/Applications/Antigravity.app/*
+PROCESS-NAME,*/Antigravity.app/*

@@ -1,0 +1,6 @@
+# 公共 STUN 探测域名规则集（STUN.list）
+# 用途：统一收口浏览器 WebRTC / ICE 探测域名，防止跨区域分流导致 HTTP 与 WebRTC 出口不一致。
+# 顺序要求：须置于 Google.list 与国内直连规则集之前。
+
+DOMAIN-WILDCARD,stun*.*
+DOMAIN-WILDCARD,*.stun*.*

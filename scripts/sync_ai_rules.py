@@ -22,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE_SECTIONS_PATH = ROOT / "src" / "ai_base_sections.json"
 UPSTREAM_CACHE_PATH = ROOT / "src" / "ai_upstream_cache.json"
 OUTPUT_LIST_PATH = ROOT / "rules" / "AI.list"
+OUTPUT_DOMAINS_LIST_PATH = ROOT / "rules" / "AI-Domains.list"
 
 UPSTREAM_URLS = [
     "https://ruleset.skk.moe/List/non_ip/ai.conf",
@@ -220,11 +221,29 @@ def build_list(offline: bool = False) -> tuple[str, list[str]]:
         body.append("")
 
     content = "\n".join(body).rstrip() + "\n"
-    return content, upstream_rules
+
+    domains_header = [
+        "# AI 纯域名分流规则集（AI-Domains.list）",
+        "# 聚合范围：与 AI.list 同步覆盖海外主流 AI 平台专用域名，不含 PROCESS-NAME 进程规则，",
+        "# 避免在多策略组分流架构中提前截胡同一进程发起的国内直连或开发仓库请求。",
+        "# 自动同步：由 GitHub Actions 每日与 AI.list 同步生成。",
+        "",
+    ]
+    domains_body = list(domains_header)
+    for title, rules in rendered_sections:
+        domain_only = [r for r in rules if not r.startswith("PROCESS-NAME,")]
+        if not domain_only:
+            continue
+        domains_body.append(f"# {title}")
+        domains_body.extend(domain_only)
+        domains_body.append("")
+    domains_content = "\n".join(domains_body).rstrip() + "\n"
+
+    return content, domains_content, upstream_rules
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build and sync rules/AI.list.")
+    parser = argparse.ArgumentParser(description="Build and sync rules/AI.list and rules/AI-Domains.list.")
     parser.add_argument(
         "--offline",
         action="store_true",
@@ -233,18 +252,26 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify rules/AI.list matches generated output without writing.",
+        help="Verify rules/AI.list and rules/AI-Domains.list match generated output without writing.",
     )
     args = parser.parse_args()
 
-    content, upstream_rules = build_list(offline=args.offline)
+    content, domains_content, upstream_rules = build_list(offline=args.offline)
 
     if args.check:
         current = OUTPUT_LIST_PATH.read_text(encoding="utf-8") if OUTPUT_LIST_PATH.exists() else ""
+        current_domains = (
+            OUTPUT_DOMAINS_LIST_PATH.read_text(encoding="utf-8")
+            if OUTPUT_DOMAINS_LIST_PATH.exists()
+            else ""
+        )
         if current != content:
             print("rules/AI.list is out of date.", file=sys.stderr)
             return 1
-        print("OK: rules/AI.list is up to date.")
+        if current_domains != domains_content:
+            print("rules/AI-Domains.list is out of date.", file=sys.stderr)
+            return 1
+        print("OK: rules/AI.list and rules/AI-Domains.list are up to date.")
         return 0
 
     if not args.offline:
@@ -253,13 +280,14 @@ def main() -> int:
             encoding="utf-8",
         )
     OUTPUT_LIST_PATH.write_text(content, encoding="utf-8")
+    OUTPUT_DOMAINS_LIST_PATH.write_text(domains_content, encoding="utf-8")
     total_rules = sum(
         1
         for line in content.splitlines()
         if line.strip() and not line.strip().startswith("#")
     )
     print(
-        f"Wrote {OUTPUT_LIST_PATH.relative_to(ROOT)} ({total_rules} rules; {len(upstream_rules)} upstream extras)."
+        f"Wrote {OUTPUT_LIST_PATH.relative_to(ROOT)} and {OUTPUT_DOMAINS_LIST_PATH.relative_to(ROOT)} ({total_rules} rules; {len(upstream_rules)} upstream extras)."
     )
     return 0
 

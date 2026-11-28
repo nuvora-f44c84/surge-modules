@@ -1,7 +1,7 @@
-# Google 全生态与 Antigravity 规则集（Google.list）
-# 覆盖范围：Google 搜索/账号/云平台/Workspace、Gemini/AI Studio/DeepMind/Colab 及 Antigravity 客户端。
-# 顺序要求：须置于 Telemetry-Reject.list、国内直连（cn.list）、YouTube.list 与 Dev.list 之后，
-# 使 Google 账号认证与各子服务共享一致出口，同时不影响 YouTube 独立分流及代码/模型仓库下载。
+# Google 全生态与 Antigravity 域名规则集（Google.list）
+# 覆盖范围：Google 搜索/账号/云平台/Workspace、Gemini/AI Studio/DeepMind/Colab 及 Antigravity 客户端专用域名。
+# 顺序要求：须置于 Telemetry-Reject.list、国内直连（cn.list）、YouTube.list、STUN.list 与 Dev.list 之后；
+# 纯域名规则集，不含 PROCESS-NAME（客户端进程兜底请配合 Antigravity-Process.list 置于全部域名规则之后）。
 
 # Google 核心与通用服务
 DOMAIN-SUFFIX,google.com
@@ -41,7 +41,3 @@ DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,colab.dev
 DOMAIN-SUFFIX,agent-plugins.org
 DOMAIN-KEYWORD,antigravity
-PROCESS-NAME,Antigravity
-PROCESS-NAME,Antigravity Helper*
-PROCESS-NAME,/Applications/Antigravity.app/*
-PROCESS-NAME,*/Antigravity.app/*
