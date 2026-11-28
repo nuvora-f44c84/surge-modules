@@ -16,7 +16,8 @@ DOMAIN-SUFFIX,gist.github.com
 DOMAIN-SUFFIX,ghcr.io
 DOMAIN-SUFFIX,git.io
 
-# Hugging Face
+# Hugging Face & Cloud Run 应用托管
 DOMAIN-SUFFIX,hf.co
 DOMAIN-SUFFIX,hf.space
 DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,run.app
