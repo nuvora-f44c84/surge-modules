@@ -1,0 +1,47 @@
+# Google 全生态与 Antigravity 规则集（Google.list）
+# 覆盖范围：Google 搜索/账号/云平台/Workspace、Gemini/AI Studio/DeepMind/Colab 及 Antigravity 客户端。
+# 顺序要求：须置于 Telemetry-Reject.list、国内直连（cn.list）、YouTube.list 与 Dev.list 之后，
+# 使 Google 账号认证与各子服务共享一致出口，同时不影响 YouTube 独立分流及代码/模型仓库下载。
+
+# Google 核心与通用服务
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-SUFFIX,google
+DOMAIN-SUFFIX,goog
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,google.dev
+DOMAIN-SUFFIX,withgoogle.com
+DOMAIN-SUFFIX,g.co
+DOMAIN-SUFFIX,goo.gl
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,googlemail.com
+DOMAIN-SUFFIX,google.co.jp
+DOMAIN-SUFFIX,google.co.uk
+DOMAIN-SUFFIX,google.com.hk
+DOMAIN-SUFFIX,google.com.tw
+DOMAIN-SUFFIX,google.com.sg
+DOMAIN-SUFFIX,googleblog.com
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,chrome.com
+DOMAIN-SUFFIX,chromium.org
+DOMAIN-SUFFIX,android.com
+DOMAIN-SUFFIX,appspot.com
+DOMAIN-SUFFIX,web.app
+DOMAIN-SUFFIX,firebaseapp.com
+DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,googlezip.net
+DOMAIN-SUFFIX,1e100.net
+
+# Google AI / DeepMind / Colab / Antigravity
+DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,g.ai
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,colab.dev
+DOMAIN-SUFFIX,agent-plugins.org
+DOMAIN-KEYWORD,antigravity
+PROCESS-NAME,Antigravity
+PROCESS-NAME,Antigravity Helper*
+PROCESS-NAME,/Applications/Antigravity.app/*
+PROCESS-NAME,*/Antigravity.app/*

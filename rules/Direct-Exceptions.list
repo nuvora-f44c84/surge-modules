@@ -1,0 +1,5 @@
+# 去广告误伤直连白名单规则集（Direct-Exceptions.list）
+# 用途：放行被公共去广告列表误拦截的应用基础注册与初始化接口。
+# 顺序要求：须置于公共去广告拦截规则集之前，配合 DIRECT 策略使用。
+
+DOMAIN,log.snssdk.com

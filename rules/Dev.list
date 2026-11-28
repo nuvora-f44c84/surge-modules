@@ -1,0 +1,22 @@
+# 开发代码与模型仓库规则集（Dev.list）
+# 覆盖范围：GitHub 代码托管/静态资源/容器镜像仓库与 Hugging Face 模型及数据集仓库。
+# 顺序要求：须置于包含本地开发工具 PROCESS-NAME 的规则集（如 Google.list / AI.list）之前，
+# 确保大体积仓库克隆、Release 附件与模型权重下载命中独立的开发仓库策略组。
+
+# GitHub
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,githubapp.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,githubnext.com
+DOMAIN-SUFFIX,githubstatus.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,gist.github.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,git.io
+
+# Hugging Face
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,huggingface.co

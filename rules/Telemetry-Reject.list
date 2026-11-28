@@ -1,0 +1,6 @@
+# 客户端遥测与内网元数据探针拦截规则集（Telemetry-Reject.list）
+# 用途：拦截桌面客户端高频遥测日志上报与本机 SDK 对云端内网元数据地址的无效探测。
+# 顺序要求：须置于泛 Google 与通用代理规则之前，建议配合 REJECT-NO-DROP 策略使用。
+
+DOMAIN,play.googleapis.com
+DOMAIN,metadata.google.internal
