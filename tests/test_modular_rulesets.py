@@ -45,7 +45,11 @@ class ModularRulesetsTests(unittest.TestCase):
 
     def test_all_modular_rulesets_syntax(self):
         self.assertValidRuleset("Telemetry-Reject.list", min_count=2, allowed_types=DOMAIN_ONLY_TYPES)
-        self.assertValidRuleset("Direct-Exceptions.list", min_count=1, allowed_types=DOMAIN_ONLY_TYPES)
+        self.assertValidRuleset(
+            "Direct-Exceptions.list",
+            min_count=5,
+            allowed_types=DOMAIN_ONLY_TYPES | {"PROCESS-NAME"},
+        )
         self.assertValidRuleset("Dev.list", min_count=13, allowed_types=DOMAIN_ONLY_TYPES)
         self.assertValidRuleset("Google.list", min_count=31, allowed_types=DOMAIN_ONLY_TYPES)
         self.assertValidRuleset("AI-Domains.list", min_count=245, allowed_types=DOMAIN_ONLY_TYPES)
